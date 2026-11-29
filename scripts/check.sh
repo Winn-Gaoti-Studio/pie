@@ -9,6 +9,10 @@ if ! node --experimental-strip-types --check "$ROOT/agent/extensions/session-aut
 	exit 2
 fi
 
+while IFS= read -r -d '' script_file; do
+	bash -n "$script_file"
+done < <(find "$ROOT/scripts" -maxdepth 1 -type f -name '*.sh' -print0)
+
 while IFS= read -r -d '' file; do
 	case "$file" in
 		*.json) jq empty "$file" ;;

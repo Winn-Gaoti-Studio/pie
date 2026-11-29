@@ -39,7 +39,7 @@ Run the installer from a trusted checkout:
 bash scripts/install.sh
 ```
 
-Set `PI_AGENT_HOME` to install into another destination. The installer copies only the repository-owned configuration and leaves Pi runtime state, credentials, sessions, transcripts, and package caches outside this repository.
+Set `PI_AGENT_HOME` to install into another destination. The installer copies only the repository-owned configuration and leaves Pi runtime state, credentials, sessions, transcripts, and package caches outside this repository. The installer also removes remaining repository files that moved to new paths and keeps other local files.
 
 ## Validation
 
@@ -49,9 +49,10 @@ Run the hermetic checks with Node.js 24 and `jq`:
 bash scripts/check.sh
 ```
 
-When the `pi` executable is installed, run the extension loader smoke test separately:
+If `pi` is available, do these smoke tests:
 
 ```sh
+bash scripts/pi-extensions-load.smoke.sh
 bash scripts/pi-session-auto-title-load.smoke.sh
 ```
 
