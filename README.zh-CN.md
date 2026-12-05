@@ -39,7 +39,7 @@ Pie 是一个独立项目，并非 Pi 官方项目的一部分。
 bash scripts/install.sh
 ```
 
-可通过 `PI_AGENT_HOME` 安装到其他目录。安装器只复制由仓库管理的配置；Pi 运行时状态、凭据、会话、transcript 和 package cache 均保留在仓库之外。
+可通过 `PI_AGENT_HOME` 安装到其他目录。安装器只复制由仓库管理的配置；Pi 运行时状态、凭据、会话、transcript 和 package cache 均保留在仓库之外。安装器也会移除已迁移到新路径的旧仓库文件，并保留其他本地文件。
 
 ## 验证
 
@@ -49,9 +49,10 @@ bash scripts/install.sh
 bash scripts/check.sh
 ```
 
-本机已安装 `pi` 时，可单独运行扩展加载 smoke test：
+本机已安装 `pi` 时，可单独运行以下扩展加载 smoke tests：
 
 ```sh
+bash scripts/pi-extensions-load.smoke.sh
 bash scripts/pi-session-auto-title-load.smoke.sh
 ```
 

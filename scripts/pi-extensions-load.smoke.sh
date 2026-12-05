@@ -63,7 +63,7 @@ if ! run_pi >"$TEMP_DIR/stdout" 2>"$TEMP_DIR/stderr" </dev/null; then
 fi
 
 if grep -F "Failed to load extension" "$TEMP_DIR/stdout" "$TEMP_DIR/stderr" >/dev/null 2>&1; then
-	cat "$TEMP_DIR/stderr" >&2
+	cat "$TEMP_DIR/stdout" "$TEMP_DIR/stderr" >&2
 	exit 1
 fi
 
